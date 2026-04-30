@@ -18,7 +18,7 @@ class ChannelVideo(BaseModel):
     description: str
     transcript: Optional[str] = None
 
-class YoutubeScraper:
+class YouTubeScraper:
     def __init__(self):
         proxy_config = None
         proxy_username = os.getenv("PROXY_USERNAME")
@@ -84,7 +84,7 @@ class YoutubeScraper:
         return result
     
 if __name__ == "__main__":
-    scraper = YoutubeScraper()
+    scraper = YouTubeScraper()
     transcript: Transcript = scraper.get_transcript("jqd6_bbjhS8")
     print(transcript.text)
     channel_videos: List[ChannelVideo] = scraper.scrape_channel("UCn8ujwUInbJkBhffxqAPBVQ", hours = 2000)
